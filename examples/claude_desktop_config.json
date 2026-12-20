@@ -1,0 +1,1 @@
+{"mcpServers":{"bookstack":{"command":"uvx","args":["--from","bookstack-mcp-python","bookstack-mcp"],"env":{"BOOKSTACK_URL":"https://wiki.example.com","BOOKSTACK_TOKEN_ID":"replace-me","BOOKSTACK_TOKEN_SECRET":"replace-me","BOOKSTACK_READ_ONLY":"true"}}}}

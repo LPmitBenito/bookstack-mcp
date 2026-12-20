@@ -1,0 +1,22 @@
+services:
+  bookstack:
+    image: lscr.io/linuxserver/bookstack:latest
+    environment:
+      - APP_URL=http://localhost:6875
+      - APP_KEY=${BOOKSTACK_APP_KEY}
+      - DB_HOST=bookstack-db
+      - DB_USERNAME=bookstack
+      - DB_PASSWORD=local-dev-only
+      - DB_DATABASE=bookstackapp
+    ports: ["127.0.0.1:6875:80"]
+    depends_on: [bookstack-db]
+  bookstack-db:
+    image: lscr.io/linuxserver/mariadb:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=local-root-only
+      - MYSQL_DATABASE=bookstackapp
+      - MYSQL_USER=bookstack
+      - MYSQL_PASSWORD=local-dev-only
+    volumes: ["bookstack-db:/config"]
+volumes:
+  bookstack-db:

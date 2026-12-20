@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lpmitbenito.github.io/bookstack-mcp/sitemap.xml
